@@ -11,7 +11,7 @@ https://github.com/user-attachments/assets/7d33dc00-362d-40a4-b414-df5224e1eaad
 [项目介绍](../README.md)
 
 <p align="center">
-  <img src="19-finished-player-front-view.jpg" alt="Discora 成品正面，橙色提手下方是控制面板和圆形扬声器格栅" width="400">
+  <img src="26-finished-player-front-right-view-from-above.jpg" alt="从右前方俯看 Discora，橙色面板上的四键、OLED 和音量旋钮，以及黑色右侧板的导音口" width="400">
 </p>
 
 | 控制面板 | 顶部进碟口 |
