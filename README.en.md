@@ -18,6 +18,8 @@ The project covers the entire path from disc to speakers: USB/SCSI/MMC communica
 
 The first assembled Discora. [Watch the controls in use](artifact/25-finished-player-button-controls-and-walkaround.mp4) · [Build photos and videos](artifact/README.md) · [Enclosure CAD and drawings](hardware/enclosure/README.md)
 
+https://github.com/user-attachments/assets/7d33dc00-362d-40a4-b414-df5224e1eaad
+
 ## Why Discora?
 
 Many salvaged optical drives can still read discs, but normally need a computer to be useful. Discora aims to preserve the experience of inserting a disc, choosing a track, and listening directly, with a microcontroller handling drive commands and audio transfer.

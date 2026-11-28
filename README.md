@@ -18,6 +18,8 @@ Discora 是一个以 **ESP32-S3 为核心的开源 CD 播放器与光驱控制�
 
 首台 Discora 实物。[观看成品操作演示](artifact/25-finished-player-button-controls-and-walkaround.mp4) · [查看从台架到合壳的制作记录](artifact/README.md) · [外壳 CAD 与图册](hardware/enclosure/README.md)
 
+https://github.com/user-attachments/assets/7d33dc00-362d-40a4-b414-df5224e1eaad
+
 ## 为什么做 Discora
 
 许多拆机光驱仍能读取光盘，但通常需要连接电脑才能使用。Discora 希望保留放入光盘、按键选曲、直接聆听的体验，用微控制器承担光驱控制和音频传输，让这些零件组成一台独立设备。
