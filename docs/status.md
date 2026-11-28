@@ -1,6 +1,6 @@
 # 当前工程状态
 
-更新于 2026-11-29。维护者于 11 月 28 日确认首台 Discora CD 播放器制作完成。18 张照片和 7 段视频记录了台架播放、三个主体打印、洞洞板焊接、前面板接线及合壳后的按键操作。可先看[成品演示](../artifact/25-finished-player-button-controls-and-walkaround.mp4)，再对照[制作记录](../artifact/README.md)和[整机收尾说明](https://github.com/miclle/discora/issues/6)。
+更新于 2026-11-29。维护者于 11 月 28 日确认首台 Discora CD 播放器制作完成。19 张照片和 7 段视频记录了台架播放、三个主体打印、洞洞板焊接、前面板接线及合壳后的按键操作。可先看[成品演示](../artifact/25-finished-player-button-controls-and-walkaround.mp4)，再对照[制作记录](../artifact/README.md)和[整机收尾说明](https://github.com/miclle/discora/issues/6)。
 
 首版已完成现有光驱与桥接器上的 CD-DA 读取、立体声播放和首机装配。带载供电与受控拔插的专项测试已搁置，项目也暂停了历史故障的主动排查和刻录研究。各项关闭原因见[路线图](roadmap.md)，原始成功与失败窗口见[实验记录](records/README.md)。
 

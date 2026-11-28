@@ -12,7 +12,7 @@ Discora 是一个以 **ESP32-S3 为核心的开源 CD 播放器与光驱控制�
 
 <p align="center">
   <a href="artifact/README.md">
-    <img src="artifact/19-finished-player-front-view.jpg" alt="Discora 首台整机正面，橙色前壳上装有四键、OLED 和音量旋钮" width="480">
+    <img src="artifact/26-finished-player-front-right-view-from-above.jpg" alt="从右前方俯看 Discora，橙色面板上的四键、OLED 和音量旋钮，以及黑色右侧板的导音口" width="480">
   </a>
 </p>
 

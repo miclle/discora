@@ -12,7 +12,7 @@ The project covers the entire path from disc to speakers: USB/SCSI/MMC communica
 
 <p align="center">
   <a href="artifact/README.md">
-    <img src="artifact/19-finished-player-front-view.jpg" alt="Assembled Discora with orange front shell, four buttons, OLED and volume knob" width="480">
+    <img src="artifact/26-finished-player-front-right-view-from-above.jpg" alt="Discora seen from above on the front right, with four buttons, an OLED and a volume knob on the orange panel and a port in the black side panel" width="480">
   </a>
 </p>
 
