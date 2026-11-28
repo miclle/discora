@@ -11,12 +11,12 @@ The project covers the entire path from disc to speakers: USB/SCSI/MMC communica
 [Features and controls](#features-and-controls) · [Hardware architecture](#hardware-architecture) · [Software architecture](#software-architecture) · [Enclosure and assembly](#enclosure-and-assembly) · [Getting started](#getting-started) · [Documentation](#documentation)
 
 <p align="center">
-  <a href="hardware/enclosure/README.md">
-    <img src="hardware/enclosure/preview.png" alt="Discora enclosure CAD preview with an orange front shell, top handle, four buttons, display, and circular speaker grille" width="480">
+  <a href="artifact/README.md">
+    <img src="artifact/19-finished-player-front-view.jpg" alt="Assembled Discora with orange front shell, four buttons, OLED and volume knob" width="480">
   </a>
 </p>
 
-*Enclosure CAD preview, not a photograph of an assembled device. See the [enclosure documentation](hardware/enclosure/README.md) for models, print files, and assembly drawings. Physical assembly and overall reliability still require validation.*
+The first assembled Discora. [Watch the controls in use](artifact/25-finished-player-button-controls-and-walkaround.mp4) · [Build photos and videos](artifact/README.md) · [Enclosure CAD and drawings](hardware/enclosure/README.md)
 
 ## Why Discora?
 
@@ -24,7 +24,7 @@ Many salvaged optical drives can still read discs, but normally need a computer 
 
 The project is for people who want to build their own CD player and developers interested in USB Host, optical drive protocols, and embedded real-time audio. Firmware, hardware references, wiring diagrams, mechanical models, host-side tests, and experiment records are kept together so contributors can understand and improve one part of the system at a time.
 
-The engineering focus is **stereo CD-DA playback**. CD-R/CD-RW writing is a later research direction and is not implemented. Further work depends on USB bridge compatibility, the drive's minimum write speed, and measured sustained throughput. DVD video decoding, network streaming, and production hardware are outside the initial scope.
+The engineering focus is **stereo CD-DA playback**. The first build is complete. CD-R/CD-RW writing research is on hold. Further work depends on USB bridge compatibility, the drive's minimum write speed, and measured sustained throughput. DVD video decoding, network streaming, and production hardware are outside the initial scope.
 
 ## Features and controls
 
@@ -157,9 +157,9 @@ Raw CD-DA requires **176,400 bytes/s**. ESP32-S3's native USB is Full-Speed, wit
 
 The enclosure is designed around top-loading discs, a top handle, a sloped front control area, and two centrally placed speakers. Except for the established control layout, the outer shape, side features, grille, and acoustic structures are kept symmetric about the body's center plane.
 
-Three main PLA structures form the enclosure: **front shell, rear shell, and speaker/electronics carrier**, with the side ports and recessed inserts integrated into the rear shell, plus separate button caps, a button retainer, an OLED retainer, a knob, and a drive retainer. The enclosure is 170 mm wide. The drive stands vertically with its labeled underside against a protective pad on the rear wall, supported by a central shelf and secured by a two-screw retainer; the battery envelope sits at the bottom, and the screen and four buttons occupy the sloped front, allowing mechanical, electronic, and control-interface work to proceed separately.
+Three main PLA structures form the enclosure: **front shell, rear shell, and speaker/electronics carrier**, with open side ports in the rear shell, plus separate button caps, a button retainer, an OLED retainer, a knob, and a drive retainer. The enclosure is 170 mm wide. The drive stands vertically with its labeled underside against a protective pad on the rear wall, supported by a central shelf and secured by a two-screw retainer; the battery envelope sits at the bottom, and the screen and four buttons occupy the sloped front, allowing mechanical, electronic, and control-interface work to proceed separately.
 
-The repository includes an editable FreeCAD model, a rebuild macro, print-mesh export scripts, dimensioned and exploded drawings, and geometry, removal-path, and slicing checks. Passing these checks does not establish physical fit, load capacity, thermal behavior, or acoustic performance. The internal carrier-board layout still needs to be fitted to the enclosure.
+The repository includes an editable FreeCAD model, a rebuild macro, print-mesh export scripts, dimensioned and exploded drawings, and geometry, removal-path, and slicing checks. Build photos show the drive, battery, speakers and wired perfboard installed before the front shell was closed. Handle load capacity, temperature rise under load, and acoustic performance still lack measurements.
 
 [Models and parts](hardware/enclosure/README.md) · [Dimensioned and assembly drawings](docs/enclosure-drawings.md) · [Printing guide](docs/enclosure-printing.md) · [Perfboard layout](docs/perfboard-layout.md)
 
@@ -213,8 +213,8 @@ For the default query build, use `idf.py -p <DISCORA_UART_PORT> flash monitor`. 
 The project distinguishes `planned`, `implemented` (source code or design exists), `bench-tested` (evidence under specified conditions), and `verified` (all criteria for the corresponding acceptance scope are met). Feature descriptions do not imply qualification across every hardware combination.
 
 - **Bench evidence exists for:** USB queries, TOC/CD-DA reads, audio-hash comparisons against a computer, repeated end-to-end stereo playback, full-disc I²S submissions, basic four-button operations, and the Chinese OLED interface. The main setup uses UJ-898/HC10, a `13fd:0840` bridge, and one 13-track CD.
-- **Further validation is needed for:** cold starts, controlled USB reconnects, recovery from disconnects and seek failures, button edge cases, battery power, and physical enclosure integration. Software underrun recovery is not USB disconnect recovery. Pause and track changes are not guaranteed to be sample-exact or gapless.
-- **Future research:** CD-R/CD-RW writing, session finalization, and read-back verification are not implemented. Minimum write speed and sustained throughput must be measured first.
+- **Further validation is needed for:** cold starts, controlled USB reconnects, recovery from disconnects and seek failures, button edge cases, power isolation, voltage and temperature under load, and handle strength. Software underrun recovery is not USB disconnect recovery. Pause and track changes are not guaranteed to be sample-exact or gapless.
+- **Research on hold:** CD-R/CD-RW writing, session finalization, and read-back verification are not implemented. Minimum write speed and sustained throughput must be measured first.
 
 Detailed evidence, deployment information, and outstanding work are maintained in [engineering status](docs/status.md), [experiment records](docs/records/README.md), and the [roadmap](docs/roadmap.md).
 

@@ -1,6 +1,8 @@
 # 机内洞洞板、固定托架与 XH2.54 线束
 
-更新：2026-11-15。**机内装配 CAD 已实现，实物试装待验收。** ESP32-S3、PCM5102 和两块 DCE001 共用洞洞板，功放仍在下层。状态、孔位和拆装依据见 [FreeCAD 模型](../hardware/enclosure/Discora.FCStd)、[检查报告](../hardware/enclosure/current-perfboard-checks.json)和 [ADR-0037](decisions/0037-perfboard-carrier-and-front-harness.md)。
+首机洞洞板已焊接并装入机壳，功放在其下方。元件和连接器的位置可对照[元件面](../artifact/13-assembly-perfboard-component-side.jpg)、[焊接面](../artifact/14-assembly-perfboard-solder-side-wiring.jpg)和[合壳前接线](../artifact/18-assembly-controller-board-and-wiring-before-closure.jpg)。
+
+以下孔位、净距与维护行程取自 CAD。设计将 ESP32-S3、PCM5102 和两块 DCE001 布置在同一块洞洞板上。状态、孔位和拆装依据见 [FreeCAD 模型](../hardware/enclosure/Discora.FCStd)、[检查报告](../hardware/enclosure/current-perfboard-checks.json)和 [ADR-0037](decisions/0037-perfboard-carrier-and-front-harness.md)。
 
 [装配图册](../hardware/enclosure/drawings/Discora-V4-drawing-book-color.pdf)第 8 页为载板板形与装配布局，第 9 页为前壳线束和 60 mm 维护位。
 

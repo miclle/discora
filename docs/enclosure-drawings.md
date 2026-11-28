@@ -4,11 +4,11 @@
 
 上一轮更新电池胶贴方案：四个绑带孔封闭、底板厚 5 mm，电池 Z=7.5…27.5，底部胶层预留 1.5 mm；P3 和整机 94.7 mm 深度保持。新增 [battery-adhesive-checks.json](../hardware/enclosure/battery-adhesive-checks.json) 衔接上一版裸 B50K 模型，侧剖和后壳视图从当前 CAD 重新生成。
 
-此前恢复用户已购、尺寸已确认的裸 B50K 带开关电位器，更新 P1 内侧辅助防转槽及引脚、焊点和出线预留。最新洞洞板布局、已打印 P3 的实体和位置、P2、电池落底及整机 94.7 mm 深度保持。只有 P3 已打印；该次只更新 P1 STL／3MF，其余 10 件 STL、5 盘 3MF 保持。见 [ADR-0051](decisions/0051-bare-b50k-solder-clearance.md)。
+此前恢复用户已购、尺寸已确认的裸 B50K 带开关电位器，更新 P1 内侧辅助防转槽及引脚、焊点和出线预留。最新洞洞板布局、已打印 P3 的实体和位置、P2、电池落底及整机 94.7 mm 深度保持。当时只有 P3 已打印；该次只更新 P1 STL／3MF，其余 10 件 STL、5 盘 3MF 保持。见 [ADR-0051](decisions/0051-bare-b50k-solder-clearance.md)。
 
 唯一正式图册为 [Discora 彩色尺寸与装配图册](../hardware/enclosure/drawings/Discora-V4-drawing-book-color.pdf)，共 **14 页 A3 横向**。沿用上一版孔网下沉 1.5 mm、整机深度 94.7 mm、P3 原件整体后移 1.7 mm 的布局，前侧静态净距为 3 mm。本轮更新现有螺丝对应的孔座、压框、垫圈及工具通道标注，保留裸电位器详图和开关线束路径。P3 已打印，其安装座、磁铁后方空间、导管和出线均保持；此前操控布局与充电接口保留。
 
-配套 [15 件打印套件](../hardware/enclosure/print/README.md)。图册与打印文件属于完整件试打版本，喇叭安装座试片已通过，整机实装、强度、拆撑、气密和声学尚待实测。
+配套 [15 件打印套件](../hardware/enclosure/print/README.md)。首机已完成打印与装配，可用[合壳前的布局](../artifact/18-assembly-controller-board-and-wiring-before-closure.jpg)对照图册。尺寸标注取自 CAD，提手承载、气密和声学仍缺专项测量。
 
 | 页 | 内容 |
 | --- | --- |

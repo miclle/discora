@@ -1,20 +1,14 @@
 # 研发路线图
 
-本页记录里程碑状态与仍有效的待办。当前版本与证据见[工程状态](status.md)，历史阶段见[实验记录索引](records/README.md)。`TODO` 表示未开始，`IN PROGRESS` 表示仍有验收项，`VERIFIED` 表示对应功能已满足实机验收条件，`BLOCKED` 表示存在明确阻塞。
+2026-11-28，维护者确认首台 Discora 制作完成，首版以独立播放音乐 CD 收尾。下表按各议题的关闭决定记录已交付范围和证据缺口。复现实验所需的设备、固件和介质见[工程状态](status.md)与[验证手册](validation.md)。
 
-| 里程碑 | 状态 | 已有基础 | 剩余完成条件 |
-| --- | --- | --- | --- |
-| M0：环境、供电与电脑预验证 | IN PROGRESS | ESP-IDF 构建、UART 启动及电脑 TOC／CD-DA 对照已有记录 | 确认可复现的电脑数据连接；核对光驱负载供电与供电路径，按[验证计划](validation.md)补齐环境记录 |
-| M1：USB Host／BOT | IN PROGRESS | 枚举、基础查询与连续就绪已实测 | 冷启动、受控插拔及异常清理验收，见 [#2](https://github.com/miclle/discora/issues/2) |
-| M2：CD-DA 读取 | VERIFIED | 600 秒电脑摘要对照、整盘软件消费及重复有声播放通过，见 [#3](https://github.com/miclle/discora/issues/3) | 真实寻道失败、DATA STALL、CSW 超时与根端口断连的诊断及退出见 [#7](https://github.com/miclle/discora/issues/7) |
-| M3：I²S 立体声播放 | VERIFIED（播放功能） | DAC 端时钟计数、三轮整盘 I²S 提交及用户反复实测完整有声链路通过，见 [#4](https://github.com/miclle/discora/issues/4) | 冷启动见 [#2](https://github.com/miclle/discora/issues/2)，真实故障退出见 [#7](https://github.com/miclle/discora/issues/7)，实体控制与整机集成见 M5 |
-| M4：CD-R／CD-RW 刻录 | TODO | 仅研究目标 | 先通过最低写速／吞吐／桥接兼容性门槛，再对明确授权的测试介质写入、封盘和读回校验 |
-| M5：控制界面与硬件集成 | IN PROGRESS | 四键五项基本操作获用户确认，OLED 静态画面和盘尾状态可用；170 mm 外壳已按光驱实测完成 CAD 与本地切片检查 | 按键专项手势与无盘场景、OLED 动态状态、双路 5V 供电／散热、洞洞板布局及实物装配验收 |
+| 里程碑 | 首版结论 | 验证范围与保留事项 |
+| --- | --- | --- |
+| M0 · 环境与供电 | 已用于首机，专项测量搁置 | 已识别 UJ-898 和桥接器，并在电脑与 ESP32-S3 上取得目录和音频数据。启动、进退碟时的带载电压、电流、温升及双路 5V 防回灌仍缺测量。[#1](https://github.com/miclle/discora/issues/1) |
+| M1 · USB Host／BOT | 基础通路已实测，专项测试搁置 | 枚举、BOT 与 MMC 查询已用于首机播放。至少 5 次冷启动、10 次受控重插及传输中拔插的测试矩阵未完成。[#2](https://github.com/miclle/discora/issues/2) |
+| M2 · CD-DA 读取 | 已验收（测试盘与现有桥接器） | 13 轨目录与电脑一致，600 秒连续读取的 SHA-256 与电脑参考一致，整盘软件消费的源端与消费端摘要一致。[#3](https://github.com/miclle/discora/issues/3) |
+| M3 · I²S 立体声播放 | 已验收（播放功能） | 维护者反复试听确认 CD 经 ESP32-S3、PCM5102 DAC 与 TPA3118D2 播放出声。另有 DAC 端时钟计数与三轮整盘 I²S 提交记录。[#4](https://github.com/miclle/discora/issues/4) |
+| M4 · CD-R／CD-RW 刻录 | 研究搁置，写入、擦除和封盘均未实现 | 若重启研究，先确认介质最低写速、桥接器写命令透传和持续写吞吐，再按[刻录安全门槛](validation.md#m4刻录安全门槛)验证。[#5](https://github.com/miclle/discora/issues/5) |
+| M5 · 控制界面与硬件集成 | 首台整机装配完成 | 双扬声器、电池、洞洞板和前面板均已装入打印外壳，四键基本操作和中文 OLED 有实机反馈。长按与组合键、异常状态显示、提手承载、带载温升及声学指标仍缺专项结果。[成品与制作记录](../artifact/README.md) · [#6](https://github.com/miclle/discora/issues/6) |
 
-## 下一步验证顺序
-
-1. **验证冷启动与受控重插**。记录枚举、旧目录失效、传输资源归还和异常复位。若出现真实读取故障或失联，保存失败窗口，按 [STALL 诊断](records/2026-11-09-usb-stall-diagnostic.md#后续如何形成修复结论)做单变量对照，并核对有界重读或退出。
-2. **补齐控制和显示验收**：按[四键清单](playback-controls.md)与 [OLED 清单](oled-display.md)验证长按、上电按住、组合键、无盘／重插盘、暂停换曲及动态显示。
-3. **整机验证**。完成[布局](perfboard-layout.md)、[供电](hardware.md)与[装配](../hardware/enclosure/README.md)后，记录实物尺寸、负载供电、散热、承载及入壳后的出声检查。光驱先按 [ADR-0035](decisions/0035-measured-drive-rear-wall-mount.md)核对后壁保护垫、两螺钉压条、接头上下偏置和自然外伸 14.5 mm 的实际走线，再验证拆装与进退碟；洞洞板候选仍须针对当前外壳重新闭合。
-
-以上是规划，不自动授权烧录、播放、插拔、介质写入或改变供电。保留失败窗口，避免以新成功记录覆盖旧失败；各里程碑不因局部通过而整体标为 VERIFIED。
+**故障复现。** 首版已停止主动排查。历史记录捕获过一次寻道失败后同一 LBA 重读成功，也保留了 DATA STALL、CSW 超时与根端口断连的失败窗口。若再次停播，可记录盘片、LBA、USB 命令阶段与供电条件，重开对应议题进行对照。[实测记录](records/2026-11-09-usb-stall-diagnostic.md) · [#7](https://github.com/miclle/discora/issues/7)

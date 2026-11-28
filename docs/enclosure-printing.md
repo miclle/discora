@@ -1,8 +1,8 @@
 # 正式打印文件与装配
 
-## 剩余两盘：P1 与逐件操控件
+## P1 前壳与逐件操控件打印盘
 
-用户已确认 **P3 和 P2 整合盘的 8 件零件打印完成**。剩余 6 件使用下列两盘，均为 **P2S、0.4 mm 喷嘴、纹理 PEI 板，首层与后续层热床 55°C**：
+首台整机已完成装配，三个主体的打印延时、P1 清理支撑后的正面及成品面板见[制作记录](../artifact/README.md)。复现全套 15 件可分四盘打印：P3 支架一盘、P2 与固定件整合一盘，前壳与操控件各一盘。下表两盘均为 **P2S、0.4 mm 喷嘴、纹理 PEI 板，首层与后续层热床 55°C**：
 
 | 打印盘 | 正式 3MF | 层高／首层 | 配色 | 预计时间／耗材 |
 | --- | --- | --- | --- | --- |
@@ -11,7 +11,7 @@
 
 两盘合计约 **15h 22m 11s、190.52 g**。预设采用橙／白 Bambu PLA Lite、黑 Bambu PLA Basic；AMS 按实际槽位对应橙、白、黑。P1 不换色；操控件盘共 11 次换色。小件盘**先打印旋钮，再打印四键组**，四键在同一组内按层一起打印；这只是切片分组，仍得到四个独立按键。保持保存的摆放、分组和“逐件打印”顺序，不要自动重排。
 
-P1 共 306 层，小件盘为旋钮 116 层＋四键组 60 层，已核对保存网格、孔网支撑、五处白色标记和实际低位轨迹。已完成旋钮及其底边到第二组低位轨迹约 119.8 mm，超过 72 mm 打印头包络约 47.8 mm。旋钮轴孔顶面保留原约 5.3 mm 的双端短桥接，不添加孔内支撑。P1 支撑从孔网正面开放侧清理；实物表面质量、支撑拆除和装配仍待确认。
+P1 共 306 层，小件盘为旋钮 116 层＋四键组 60 层，已核对保存网格、孔网支撑、五处白色标记和实际低位轨迹。已完成旋钮及其底边到第二组低位轨迹约 119.8 mm，超过 72 mm 打印头包络约 47.8 mm。旋钮轴孔顶面保留原约 5.3 mm 的双端短桥接，不添加孔内支撑。P1 孔网支撑从正面开放侧清理，成品孔纹见[拆撑后的前壳](../artifact/12-printing-p1-front-grille-after-support-removal.jpg)。
 
 操控件盘替代下方的独立按键盘和独立旋钮盘，**不要重复打印**。CAD、零件几何及全部 STL 保持不变。
 
@@ -29,7 +29,7 @@ P1 共 306 层，小件盘为旋钮 116 层＋四键组 60 层，已核对保存
 
 当前操控布局为 [ADR-0047](decisions/0047-control-spacing-and-knob.md)，前壳与28 mm旋钮已更新。主体版本：ADR-0046 P3 短渐扩口，配套 ADR-0048 P2 双充电口，保留圆角梯形开放侧口。正式文件统一在 [hardware/enclosure/print](../hardware/enclosure/print/README.md)，不再从历次 `tmp/` 目录选择零件。
 
-这里的“正式版本”指本轮唯一配套交付版本，P1 和操控件打印、完整件支撑拆除、装配、强度、气密和声学仍待实测。**P3 已打印，喇叭已使用 Ø2.8×9.5 螺丝安装**，保留已通过的座面和孔位，不再要求打印试片。
+首机两只喇叭均用 Ø2.8×9.5 螺丝固定在 P3。后壳内的安装位置见[装配照片](../artifact/16-assembly-drive-speakers-and-battery-in-rear-shell.jpg)。螺孔反复拆装、提手承载、气密和声学指标仍缺专项实测。
 
 ## 六个独立打印盘（备用拆分方案）
 
@@ -93,7 +93,7 @@ OLED 玻璃前面内退 1.0 mm，沉槽前缘名义厚 0.8；外口经倒角收�
 
 ## 版本与验证
 
-模型 SHA-256：`39c745a443f341767aa4a219102fdb1477acd508da073d469f57701f85173ab2`。详见 [孔网净距](../hardware/enclosure/grille-clearance-checks.json)、[P1 当前逐层检查](../hardware/enclosure/stock-front-print-checks.json)、[P2 当前逐层检查](../hardware/enclosure/p2-depth-print-checks.json)、[当前螺丝与工具通道](../hardware/enclosure/stock-fastener-checks.json)、[文件清单与摘要](../hardware/enclosure/print/manifest.json)、[正式包检查](../hardware/enclosure/print-release-checks.json)、[P3 声道检查](../hardware/enclosure/p3-terminal-mouth-checks.json)、[P2 侧口检查](../hardware/enclosure/p2-trapezoid-outlet-checks.json)、[整机静态检查](../hardware/enclosure/validation.json)、[拆装路径](../hardware/enclosure/assembly-paths.json)和[当前线束检查](../hardware/enclosure/current-perfboard-checks.json)。
+模型 SHA-256：`39c745a443f341767aa4a219102fdb1477acd508da073d469f57701f85173ab2`。详见 [孔网净距](../hardware/enclosure/grille-clearance-checks.json)、[P1 与操控件当前逐层检查](../hardware/enclosure/remaining-print-checks.json)、[P2 当前逐层检查](../hardware/enclosure/p2-depth-print-checks.json)、[当前螺丝与工具通道](../hardware/enclosure/stock-fastener-checks.json)、[文件清单与摘要](../hardware/enclosure/print/manifest.json)、[正式包检查](../hardware/enclosure/print-release-checks.json)、[P3 声道检查](../hardware/enclosure/p3-terminal-mouth-checks.json)、[P2 侧口检查](../hardware/enclosure/p2-trapezoid-outlet-checks.json)、[整机静态检查](../hardware/enclosure/validation.json)、[拆装路径](../hardware/enclosure/assembly-paths.json)和[当前线束检查](../hardware/enclosure/current-perfboard-checks.json)。
 
 历史阶段的 `*-checks.json` 和 ADR 只证明其对应模型。本轮由 stock-fastener-checks.json 记录五件改动、四片垫圈及其余成品不变，三盘新切片分别记录在 stock-front-print-checks.json、p2-depth-print-checks.json、retainer-print-checks.json。最终 GUI 资源独立化只改变显示封装，全部几何存档逐字节相同；证据传递记录在 stock-gui-checks.json。P3 等原打印文件摘要保持。图册见[尺寸与装配图纸](enclosure-drawings.md)。
 

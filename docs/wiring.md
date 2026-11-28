@@ -1,10 +1,10 @@
 # Discora 整机接线说明
 
-更新：2026-11-09。整机图采用当前 GPIO15/16/7 音频接法，并附 120 × 80 mm 可拔插洞洞板布局与逐孔接线；不是 PCB 原理图或整机装配验收报告。实线表示接口已有定义，不代表已经接线或实测通过；虚线表示规格、接法或固件尚待确认，不能直接按虚线接电。
+整机图采用台架已实测的 GPIO15/16/7 音频接法，并附 120 × 80 mm 可拔插洞洞板布局与逐孔接线；不是 PCB 原理图或整机装配验收报告。实线表示接口已有定义，不代表已经接线或实测通过；虚线表示规格、接法或固件尚待确认，不能直接按虚线接电。
 
 **机内载板：**ESP32、DAC 与两块 DCE001 共用洞洞板，载板端配四键、OLED 和 B50K 开关的 XH2.54 接插件。按[当前 CAD 布局与维护路径](perfboard-layout.md)核对孔位。下文 120 × 80 mm 台架孔位为历史接法。
 
-当前台架音频接法为 **GPIO15→BCK、GPIO16→LCK、GPIO7→DIN**，本页总览、洞洞板图和导线表已统一；仓库无叠加配置时仍默认 GPIO4/5/6，不能混用。GPIO7 作 DIN，原 GPIO7 退盘键必须断开；原有声 profile 关闭按键和 OLED，独立四键 overlay 使用 GPIO1 播放／暂停、GPIO41 退碟、GPIO2／42 换轨，见[四键接线](playback-controls.md)。实测接法见[音频说明](audio-output.md#已通过的接法与默认配置差异)。历史 USB 失联与后续整盘测试分别保留证据，见[当前状态](status.md)；本次载板方案不改变 USB／供电拓扑，也不表示整板已装入机壳。
+当前台架音频接法为 **GPIO15→BCK、GPIO16→LCK、GPIO7→DIN**，本页总览、洞洞板图和导线表已统一；仓库无叠加配置时仍默认 GPIO4/5/6，不能混用。GPIO7 作 DIN，原 GPIO7 退盘键必须断开；原有声 profile 关闭按键和 OLED，独立四键 overlay 使用 GPIO1 播放／暂停、GPIO41 退碟、GPIO2／42 换轨，见[四键接线](playback-controls.md)。实测接法见[音频说明](audio-output.md#已通过的接法与默认配置差异)。历史 USB 失联与后续整盘测试分别保留证据，见[当前状态](status.md)；首机洞洞板与前面板线束已装入机壳。机内实际布局见[合壳前照片](../artifact/18-assembly-controller-board-and-wiring-before-closure.jpg)，最终供电路径仍缺逐线通断和带载测量。
 
 ![Discora 整机连接、供电支路、PCM5102 焊桥及 OLED 四线接线示意](diagrams/discora-wiring.svg)
 
@@ -16,10 +16,10 @@
 | --- | --- |
 | ESP32-S3 N16R8 开发板 | 主控；COM 接电脑调试，原生 USB 接光驱；[板卡资料](../hardware/ESP32-S3-N16R8/README.md) |
 | USB-C 公／USB-A 母 OTG 转接、SATA-USB 桥接器、UJ-898 | 按最近直连实验路径绘制；桥接器 VID:PID 为 `13fd:0840`，具体芯片未知；光驱固件 HC10 |
-| PCM5102 模块 | 已到货；PCM5102A 按上述实验接法短时试听通过，当前 GPIO15/16/7 接法已有台架实测，洞洞板实体装配未验收 |
+| PCM5102 模块 | 已到货；PCM5102A 按上述实验接法短时试听通过，当前 GPIO15/16/7 接法已有台架实测，洞洞板已完成焊接与装机 |
 | TPA3118D2 功放、左右无源喇叭 | 当前首选；喇叭单只标称 4 Ω、10 W、峰值 18 W，见[单元资料](../hardware/Speaker-80x45-4ohm-10W/README.md)；上述台架组合短时试听通过，额定功率、热与整机匹配未验收，独立功放电源不可省略 |
-| 四键扩展 | GPIO1 播放／暂停、GPIO41 退碟、GPIO2／42 上一曲／下一曲，常开到 GND；独立 profile 已实现，实体接线／验收待完成；GPIO7 只作 DIN |
-| 1.3 英寸 OLED | GPIO10 SDA、GPIO11 SCL、3.3V VCC、GND；0.12.2 有声配置已启用 SH1106；用户确认接线和无介质画面正常，不分配洞洞板孔位，动态播放显示待验收 |
+| 四键扩展 | GPIO1 播放／暂停、GPIO41 退碟、GPIO2／42 上一曲／下一曲，常开到 GND；实体四键已接入，基本操作获实机确认，长按与组合键待专项验证；GPIO7 只作 DIN |
+| 1.3 英寸 OLED | GPIO10 SDA、GPIO11 SCL、3.3V VCC、GND；SH1106 实屏已确认无介质画面、中文状态及进度条，异常状态和计时精度待验 |
 | 5V 电源／充电宝、功放电源、调试电脑 | 各支路按下文核对；不把多个电源输出直接并联 |
 | Type-C Hub、TPA3116D2 | 已有备选；Hub 不在当前直连路径中，TPA3116D2 不与首选功放同时连接 |
 | microSD／编码器 | 仅远期候选，当前未定型、不分配引脚、不接线；不属于当前播放接线必需件 |
@@ -139,11 +139,11 @@ DAC 的 A3V3 留空，仅作电压核对点，不接外部 5V，也不并联 ESP
 
 ### 电池双路 5V 降压规划（planned）
 
-2026-11-07 用户选定 **2 块 DCE001 固定 5V 模块**：同一电池保护输出经总开关分至两块输入，A 输出供主控 5Vin／GND，B 输出经独立线束供光驱／桥接器辅助 5V／GND。数量已确认，采购、安装及带载验收未确认；供应商参数与检查步骤见[模块资料](../hardware/DCE001-5V/README.md)，决策见 [ADR-0018](decisions/0018-dual-5v-buck.md)。本节为后续电池接入规划，不改变当前台架接线；两块模块的机内位置已纳入[新增布局图](diagrams/discora-wiring.html#enclosure-layout)。
+2026-11-07 用户选定 **2 块 DCE001 固定 5V 模块**：同一电池保护输出经总开关分至两块输入，A 输出供主控 5Vin／GND，B 输出经独立线束供光驱／桥接器辅助 5V／GND。首机[洞洞板元件面](../artifact/13-assembly-perfboard-component-side.jpg)可见两块降压模块。实际输出接点、带载电压和温升缺少测量记录；供应商参数与检查步骤见[模块资料](../hardware/DCE001-5V/README.md)，决策见 [ADR-0018](decisions/0018-dual-5v-buck.md)。本节为后续电池接入规划，不改变当前台架接线；两块模块的机内位置已纳入[新增布局图](diagrams/discora-wiring.html#enclosure-layout)。
 
 模块标称 3A，但不加散热要求在 2A 内，光驱启动／进退碟及长期读盘能力尚未验证。两路共地、正极不并联；接入前须断电核对光驱辅助 5V 与 USB VBUS 的连通性，以及主控 USB-OTG、IN-OUT 和 COM 电源路径，避免经 USB 将两路输出并联。若互通，先确定防回灌／隔离接法并保留有效 VBUS，不能直接沿用现有双头线接入。光驱电流不经主控板，DAC 最终电池支路仍待确认。
 
-2026-11-10 新增 [USB 直连 GPIO19／20 与双路 5V 接线图](diagrams/discora-wiring.html#usb-gpio-dual-5v)：A 供主控 5Vin，B 供光驱／桥接器 USB VBUS，D−／D+／GND 直连主控；不把 B 的 VBUS 接到主控 5V。图中列明辅助电源移除、两入口同源供电条件、目标焊桥状态及电池播放／COM 烧录的切换步骤。该图是 `planned` 改接方案，区别于本文前述台架 USB 线缆布局；尚未修改实物或完成回灌、带载及读盘验证。 USB 固定引脚与布线原则另见[乐鑫硬件设计说明](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#usb)。
+2026-11-10 新增 [USB 直连 GPIO19／20 与双路 5V 接线图](diagrams/discora-wiring.html#usb-gpio-dual-5v)：A 供主控 5Vin，B 供光驱／桥接器 USB VBUS，D−／D+／GND 直连主控；不把 B 的 VBUS 接到主控 5V。图中列明辅助电源移除、两入口同源供电条件、目标焊桥状态及电池播放／COM 烧录的切换步骤。该图是 `planned` 改接方案，区别于本文前述台架 USB 线缆布局；该接法的防回灌、带载及读盘仍缺专项验证。 USB 固定引脚与布线原则另见[乐鑫硬件设计说明](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#usb)。
 
 ### 开发板取电：3V3、5Vin 与 IN-OUT
 
@@ -167,9 +167,9 @@ OLED 可从开发板 **3V3 → VCC、GND → GND** 取电，前提是屏幕适�
 
 电脑连接板载 COM，经 USB-UART 接 GPIO43 TX／GPIO44 RX，115200 8N1。只有使用外接 3.3V USB-UART 时才手动交叉接 TX/RX，细节见 [组装说明](assembly.md)。电脑仅作调试，不是独立播放依赖，也不能同时成为光驱数据链路的第二个 Host。
 
-## 1.3 英寸 OLED 四线接线（implemented，实屏待验收）
+## 1.3 英寸 OLED 四线接线
 
-2026-11-04 补充显示屏接线规划，对应图中 04 区。依据供应商四针 IIC 模块资料，使用 3.3V 供电方案；接线前仍需核对所购 SKU 和实物丝印。SH1106 驱动已实现，尚无实物通信或显示证据。
+2026-11-04 补充显示屏接线规划，对应图中 04 区。依据供应商四针 IIC 模块资料，使用 3.3V 供电方案；接线前仍需核对所购 SKU 和实物丝印。SH1106 已在 0x3c 完成实机通信，成品上可见曲号与播放进度。[前面板特写](../artifact/20-finished-player-four-buttons-and-oled-playback-display.jpg)
 
 | ESP32-S3 | OLED 模块 | 状态／要求 |
 | --- | --- | --- |
@@ -178,7 +178,7 @@ OLED 可从开发板 **3V3 → VCC、GND → GND** 取电，前提是屏幕适�
 | GPIO11 | SCL | 已实现的 I²C 时钟 |
 | GPIO10 | SDA | 已实现的 I²C 数据 |
 
-GPIO10／11 在供应商 ESP32 板卡图纸中已引出，OLED 驱动已使用，与当前 GPIO15／16／7 音频、GPIO19／20 USB 和 GPIO43／44 UART 分开。PSRAM profile 本身关闭 OLED；当前 0.12.2 在其后叠加 `cd-player-oled.defaults` 开启。0x3c 初始化成功，用户确认无介质画面正常，动态显示待验收。驱动 7-bit 地址默认 0x3c、可配置 0x3d。构建、状态含义与测试见 [OLED 显示说明](oled-display.md)。ESP-IDF 的 I²C SDA/SCL 引脚可以由软件配置，见 [ESP-IDF v5.4 I²C 文档](https://docs.espressif.com/projects/esp-idf/en/v5.4/esp32s3/api-reference/peripherals/i2c.html)。
+GPIO10／11 在供应商 ESP32 板卡图纸中已引出，OLED 驱动已使用，与当前 GPIO15／16／7 音频、GPIO19／20 USB 和 GPIO43／44 UART 分开。PSRAM profile 本身关闭 OLED；有声四键配置在其后叠加 `cd-player-oled.defaults` 开启。0x3c 初始化成功，用户已确认无介质画面、中文状态与进度条，异常状态覆盖与计时精度仍待验收。驱动 7-bit 地址默认 0x3c、可配置 0x3d。构建、状态含义与测试见 [OLED 显示说明](oled-display.md)。ESP-IDF 的 I²C SDA/SCL 引脚可以由软件配置，见 [ESP-IDF v5.4 I²C 文档](https://docs.espressif.com/projects/esp-idf/en/v5.4/esp32s3/api-reference/peripherals/i2c.html)。
 
 SDA、SCL 需要上拉到 3.3V；先确认模块是否已有板载上拉及其连接电源，不盲目重复加电阻，不接 5V 上拉。屏幕控制器（SH1106／SSD1306）、地址及初始化序列仍需按实物确认；模块未接入前不改地址焊桥。屏幕 SCL 与 DAC 的 SCK／LCK 属于不同接口，不可相连。参考资料与差异说明见 [OLED 硬件说明](../hardware/OLED-1.3-128x64/README.md)。
 
@@ -189,7 +189,7 @@ SDA、SCL 需要上拉到 3.3V；先确认模块是否已有板载上拉及其�
 3. 显式部署测试音配置，先验证 `left`、`right`、`stereo`、`silence`、`stop`。测试音模式不启动光驱任务。
 4. 左右声音通过后，再进入真实 CD I²S 配置；记录电源、实际焊桥、时钟、音频、光驱动作时干扰及温升。
 
-当前部署为 0.12.2 四键加 OLED 有声配置，GPIO15/16/7、2 MiB PSRAM、25% 数字幅度，上电 stopped。具体部署及 USB 长时失联边界见[当前状态](status.md)。OLED 四线接法由用户确认；通信和无介质画面通过，洞洞板装配及动态播放显示仍待验收。
+最近有部署记录的是 0.12.8 的 2× 有声实验配置，使用四键、OLED、GPIO15/16/7、2 MiB PSRAM 队列及 25% 数字幅度，上电保持停止。[部署与实测记录](status.md)
 
 ## 图稿维护
 

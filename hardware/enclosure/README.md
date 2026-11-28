@@ -1,14 +1,16 @@
 # Discora V4 · 三主体 PLA 外壳
 
-本轮按现有螺丝更新 P1、P2、四键压板、OLED 压框和光驱压条，新增 4 片 P3 平垫圈。已打印 P3 及其喇叭、整机 94.7 mm 深度、3 mm 振膜静态净距、电池下 1.5 mm 双面胶和封闭底板保持。见 [ADR-0052](../../docs/decisions/0052-stock-fasteners.md)。
+首台 Discora 已完成打印与装配。光驱靠后壁，双扬声器位于前格栅后方，电池在壳底，洞洞板与前面板通过线束连接。[合壳前的机内布局](../../artifact/18-assembly-controller-board-and-wiring-before-closure.jpg) · [成品与制作记录](../../artifact/README.md)
+
+设计按现有螺丝更新 P1、P2、四键压板、OLED 压框和光驱压条，新增 4 片 P3 平垫圈。已打印 P3 及其喇叭、整机 94.7 mm 深度、3 mm 振膜静态净距、电池下 1.5 mm 双面胶和封闭底板保持。见 [ADR-0052](../../docs/decisions/0052-stock-fasteners.md)。
 
 上一轮 P2 封闭四个绑带孔，底板补齐至原 5 mm 厚；保留左右挡板，电池下预留 1.5 mm 双面胶。P3 实体和位置、整机 94.7 mm 深度保持。
 
-此前恢复用户已购、尺寸已确认的裸 B50K 带开关电位器，更新 P1 内侧辅助防转槽及引脚、焊点和出线预留。最新洞洞板布局、已打印 P3 的实体和位置、P2、电池落底及整机 94.7 mm 深度保持。只有 P3 已打印；该次只更新 P1 STL／3MF，其余 10 件 STL、5 盘 3MF 保持。见 [ADR-0051](../../docs/decisions/0051-bare-b50k-solder-clearance.md)。
+此前恢复用户已购、尺寸已确认的裸 B50K 带开关电位器，更新 P1 内侧辅助防转槽及引脚、焊点和出线预留。最新洞洞板布局、已打印 P3 的实体和位置、P2、电池落底及整机 94.7 mm 深度保持。当时只有 P3 已打印；该次只更新 P1 STL／3MF，其余 10 件 STL、5 盘 3MF 保持。见 [ADR-0051](../../docs/decisions/0051-bare-b50k-solder-clearance.md)。
 
-当前操控布局采用 [ADR-0047](../../docs/decisions/0047-control-spacing-and-knob.md)，四键左移4 mm、旋钮右移4 mm并向提手移2 mm，十字增至28 mm。主体配套版本为 **ADR-0052 P1/P2 螺丝适配（保留裸 B50K、电池胶贴、双充电口和开放侧口）+ ADR-0046 P3 短渐扩口**。三主体、声道连通、左右镜像、装配路径和切片已检查；P1/P2 打印、完整件支撑清理及装配、强度、温升、密封及声学仍待实测。P3 已打印，喇叭已使用 Ø2.8×9.5 螺丝安装。
+当前操控布局采用 [ADR-0047](../../docs/decisions/0047-control-spacing-and-knob.md)，四键左移4 mm、旋钮右移4 mm并向提手移2 mm，十字增至28 mm。主体配套版本为 **ADR-0052 P1/P2 螺丝适配（保留裸 B50K、电池胶贴、双充电口和开放侧口）+ ADR-0046 P3 短渐扩口**。三主体、声道连通、左右镜像、装配路径和切片已检查；承载、温升、密封及声学仍缺专项测量。喇叭已使用 Ø2.8×9.5 螺丝安装。
 
-- [正式打印套件：12 个 STL、6 盘 3MF](print/README.md)
+- [正式打印套件：12 个 STL、8 个 3MF，合盘方案用其中 4 盘](print/README.md)
 - [唯一彩色尺寸与装配图册：14 页 A3](drawings/Discora-V4-drawing-book-color.pdf)
 - [可编辑 FreeCAD 模型](Discora.FCStd)
 - [打印设置、装配顺序与验收](../../docs/enclosure-printing.md)
@@ -77,7 +79,7 @@ P2 四处 P3 固定座保留 8×8×4 mm 三角筋，后斜面两处背锁座扩�
 当前 CAD SHA-256：`39c745a443f341767aa4a219102fdb1477acd508da073d469f57701f85173ab2`。
 
 - [P1 孔网净距检查](grille-clearance-checks.json)：P3 原实体不变、整件后移 1.7 mm，孔网下沉 1.5 mm、主体厚 2.5 mm、局部厚 1.2 mm、静态净距 3 mm，P1 改动包括孔网和与新后斜肩相接的局部内面，前部操控保持。
-- [正式打印包检查](print-release-checks.json)：12 个闭合网格文件、六盘 1301 层、材料与支撑参数、文件摘要、零网格修复。
+- [正式打印包检查](print-release-checks.json)：12 个闭合网格文件、六个独立盘共 1362 层、材料与支撑参数、文件摘要、零网格修复。
 - [整机检查](validation.json)：45 个成品对象、有效实体、已定义干涉及左右对称检查（左下两处充电孔和套座为局部例外）。
 - [七条拆装路径](assembly-paths.json)：断线、卸紧固件及对应前置拆卸条件下通过；抬升和旋转采样不等于连续运动证明。
 - [当前洞洞板与线束检查](current-perfboard-checks.json)：三点固定、导线预留、60 mm 维护位及按序拔插；实际线束应力和手指握持未测。
